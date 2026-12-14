@@ -1,0 +1,79 @@
+media:
+  input: static/uploads
+  output: /uploads
+
+content:
+  - name: event_guides
+    label: Lordrush Event Guides
+    type: collection
+    path: content/events
+    filename: "{fields.event_id}.mdx"
+    view:
+      fields: [title, event_id, status]
+    fields:
+      # Moderation Status (Writers set to 'review', Moderators change to 'approved')
+      - name: status
+        label: Approval Status
+        type: select
+        options:
+          values:
+            - { value: "review", label: "In Review (Draft)" }
+            - { value: "approved", label: "Approved (Live for Bot)" }
+        default: "review"
+
+      - name: title
+        label: Guide Title
+        type: string
+        required: true
+
+      - name: event_id
+        label: Bot Event ID (e.g. bear_hunt)
+        type: string
+        required: true
+
+      # Bot Settings (Replaces [CONFIG: ...] tags)
+      - name: bot_config
+        label: Alliance Bot Settings
+        type: object
+        fields:
+          - { name: joiner_cap, label: Joiner Troop Cap, type: number, default: 50000 }
+          - { name: duration_minutes, label: Duration (Minutes), type: number, default: 30 }
+          - { name: frequency_hours, label: Frequency (Hours), type: number, default: 48 }
+
+      # Troop Ratios (Replaces [PRESET_GEN1: ...])
+      - name: formations
+        label: Troop Formations (%)
+        type: object
+        fields:
+          - name: standard
+            label: Standard Split
+            type: object
+            fields:
+              - { name: inf, label: Infantry %, type: number, default: 10 }
+              - { name: lan, label: Lancer %, type: number, default: 10 }
+              - { name: arch, label: Archer %, type: number, default: 80 }
+          - name: gen1
+            label: Gen 1 Split
+            type: object
+            fields:
+              - { name: inf, label: Infantry %, type: number, default: 10 }
+              - { name: lan, label: Lancer %, type: number, default: 30 }
+              - { name: arch, label: Archer %, type: number, default: 60 }
+          - name: gen2
+            label: Gen 2 Split
+            type: object
+            fields:
+              - { name: inf, label: Infantry %, type: number, default: 10 }
+              - { name: lan, label: Lancer %, type: number, default: 20 }
+              - { name: arch, label: Archer %, type: number, default: 70 }
+
+      # Safe Joiner Heroes
+      - name: joiner_heroes_slot1
+        label: Allowed Slot 1 Joiner Heroes
+        type: string
+        list: true
+
+      # Main Markdown/MDX Guide
+      - name: body
+        label: Guide Content (Markdown / MDX)
+        type: rich-text
