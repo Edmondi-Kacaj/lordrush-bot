@@ -1,0 +1,33 @@
+{
+  "labels": {
+    "en": {
+      "articles": "fdfd",
+      "about": "fdfd",
+      "authors": "fdfd",
+      "title": "fdfdfd",
+      "cover": "fdfd",
+      "description": "fdfdf",
+      "accessibleLabel": "fdfdfdf"
+    }
+  },
+  "articles": [
+    {
+      "title": {
+        "en": "fffffff"
+      },
+      "description": {
+        "en": "fdfdfdfdf"
+      },
+      "editedDescription": {
+        "en": "fdfdfdf"
+      },
+      "body": {
+        "en": "fdfdfdfddf"
+      },
+      "date": "2026-12-14",
+      "slug": "fdfdf",
+      "image": "fdfdfd",
+      "author": "fdfdfdfdf"
+    }
+  ]
+}
