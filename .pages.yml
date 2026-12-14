@@ -1,79 +1,259 @@
 media:
-  input: static/uploads
-  output: /uploads
+  input: public/media
+  output: /media
+
+i18n:
+  default: en
+  locales:
+    - { code: en, label: English }
+    - { code: de, label: Deutsch }
+    - { code: ja, label: 日本語 }
+    - { code: fr, label: Français }
+    - { code: es, label: Español }
+    - { code: pt-BR, label: Português (Brasil) }
+    - { code: zh-CN, label: 简体中文 }
+
+components:
+  card:
+    type: object
+    fields:
+      - { name: title, type: string }
+      - { name: text, type: text }
+  faq:
+    type: object
+    fields:
+      - { name: question, type: string }
+      - { name: answer, type: text }
+  audience:
+    type: object
+    fields:
+      - { name: title, type: string }
+      - { name: text, type: text }
+      - { name: cta, label: Button label, type: string }
+  supportOption:
+    type: object
+    fields:
+      - { name: title, type: string }
+      - { name: cta, label: Button label, type: string }
+      - { name: description, type: text }
 
 content:
-  - name: event_guides
-    label: Lordrush Event Guides
-    type: collection
-    path: content/events
-    filename: "{fields.event_id}.mdx"
-    view:
-      fields: [title, event_id, status]
+  - name: shared
+    label: Header, footer and calls to action
+    type: file
+    path: src/content/site/shared.json
+    i18n: &translatedFile
+      scheme: files
+      path: { type: filename, position: suffix, default: omit }
     fields:
-      # Moderation Status (Writers set to 'review', Moderators change to 'approved')
-      - name: status
-        label: Approval Status
-        type: select
-        options:
-          values:
-            - { value: "review", label: "In Review (Draft)" }
-            - { value: "approved", label: "Approved (Live for Bot)" }
-        default: "review"
+      - { name: home, type: string }
+      - { name: mainNav, type: string }
+      - { name: mobileNav, type: string }
+      - { name: openMenu, type: string }
+      - { name: features, type: string }
+      - { name: pricing, type: string }
+      - { name: docs, type: string }
+      - { name: community, type: string }
+      - { name: login, type: string }
+      - { name: signup, type: string }
+      - { name: closeMenu, type: string }
+      - { name: start, type: string }
+      - { name: quick, type: string }
+      - { name: selfHost, type: string }
+      - { name: frameworks, type: string }
+      - { name: documentation, type: string }
+      - { name: config, type: string }
+      - { name: fields, type: string }
+      - { name: media, type: string }
+      - { name: localization, type: string }
+      - { name: actions, type: string }
+      - { name: project, type: string }
+      - { name: releases, type: string }
+      - { name: discussions, type: string }
+      - { name: help, type: string }
+      - { name: report, type: string }
+      - { name: contribute, type: string }
+      - { name: compare, type: string }
+      - { name: comparisons, type: string }
+      - { name: tagline, type: text }
+      - { name: legal, type: string }
+      - { name: dark, type: string }
+      - { name: theme, type: string }
+      - { name: privacy, type: string }
+      - { name: terms, type: string }
+      - { name: language, type: string }
+      - { name: ctaFirst, type: string }
+      - { name: ctaLast, type: string }
+      - { name: signupFree, type: string }
+      - { name: soon, type: string }
 
-      - name: title
-        label: Guide Title
-        type: string
-        required: true
-
-      - name: event_id
-        label: Bot Event ID (e.g. bear_hunt)
-        type: string
-        required: true
-
-      # Bot Settings (Replaces [CONFIG: ...] tags)
-      - name: bot_config
-        label: Alliance Bot Settings
+  - name: home
+    label: Home page
+    type: file
+    path: src/content/site/home.json
+    i18n: *translatedFile
+    fields:
+      - { name: languageSuggestion, label: Language suggestion, type: string }
+      - { name: languageSuggestionDismiss, label: Dismiss language suggestion, type: string }
+      - { name: languageSuggestionLink, label: Language suggestion link, type: string }
+      - { name: title, type: string }
+      - { name: description, type: text }
+      - { name: heading, type: string }
+      - { name: intro, type: text }
+      - { name: questions, type: string }
+      - { name: faqLabel, type: string }
+      - { name: repositoryHeading, type: string }
+      - { name: audienceHeading, type: string }
+      - { name: editorTitle, type: string }
+      - { name: teamTitle, type: string }
+      - { name: repositoryIntro, type: text }
+      - { name: editorText, type: text }
+      - { name: teamText, type: text }
+      - { name: stars, type: string }
+      - { name: profile, type: string }
+      - { name: testimonialsTitle, type: string }
+      - { name: testimonialsIntro, type: string }
+      - { name: originalPost, type: string }
+      - { name: copyPrompt, type: string }
+      - { name: copied, type: string }
+      - { name: copyManually, type: string }
+      - { name: prompt, label: Translated setup prompt (English comes from the OSS quick start), type: text }
+      - name: features
         type: object
         fields:
-          - { name: joiner_cap, label: Joiner Troop Cap, type: number, default: 50000 }
-          - { name: duration_minutes, label: Duration (Minutes), type: number, default: 30 }
-          - { name: frequency_hours, label: Frequency (Hours), type: number, default: 48 }
-
-      # Troop Ratios (Replaces [PRESET_GEN1: ...])
-      - name: formations
-        label: Troop Formations (%)
+          - { name: gallery, component: card }
+          - { name: stack, component: card }
+          - { name: languages, component: card }
+          - { name: activity, component: card }
+          - { name: assistant, component: card }
+          - { name: storage, component: card }
+          - { name: consent, component: card }
+          - { name: actions, component: card }
+          - { name: opensource, component: card }
+      - name: audiences
         type: object
         fields:
-          - name: standard
-            label: Standard Split
-            type: object
-            fields:
-              - { name: inf, label: Infantry %, type: number, default: 10 }
-              - { name: lan, label: Lancer %, type: number, default: 10 }
-              - { name: arch, label: Archer %, type: number, default: 80 }
-          - name: gen1
-            label: Gen 1 Split
-            type: object
-            fields:
-              - { name: inf, label: Infantry %, type: number, default: 10 }
-              - { name: lan, label: Lancer %, type: number, default: 30 }
-              - { name: arch, label: Archer %, type: number, default: 60 }
-          - name: gen2
-            label: Gen 2 Split
-            type: object
-            fields:
-              - { name: inf, label: Infantry %, type: number, default: 10 }
-              - { name: lan, label: Lancer %, type: number, default: 20 }
-              - { name: arch, label: Archer %, type: number, default: 70 }
+          - { name: developers, component: audience }
+          - { name: editors, component: audience }
+          - { name: teams, component: audience }
+      - { name: roadmap, component: card, list: true }
+      - { name: faqs, component: faq, list: true }
 
-      # Safe Joiner Heroes
-      - name: joiner_heroes_slot1
-        label: Allowed Slot 1 Joiner Heroes
-        type: string
-        list: true
+  - name: pricing
+    label: Pricing
+    type: file
+    path: src/content/site/pricing.json
+    i18n: *translatedFile
+    fields:
+      - name: features
+        type: object
+        fields:
+          - { name: fields, type: string }
+          - { name: media, type: string }
+          - { name: languages, type: string }
+          - { name: collaborators, type: string }
+          - { name: roles, type: string }
+          - { name: branches, type: string }
+          - { name: storage, type: string }
+          - { name: workflows, type: string }
+          - { name: integrations, type: string }
+          - { name: ai, type: string }
+      - { name: monthlyAllowance, type: string }
+      - { name: higherAllowance, type: string }
+      - { name: freeGenerations, type: string }
+      - { name: proGenerations, type: string }
+      - { name: title, type: string }
+      - { name: description, type: text }
+      - { name: heading, type: string }
+      - { name: subheading, type: string }
+      - { name: intro, type: text }
+      - { name: monthly, type: string }
+      - { name: yearly, type: string }
+      - { name: billedYearly, type: string }
+      - { name: install, type: string }
+      - { name: contact, type: string }
+      - { name: compare, type: string }
+      - { name: feature, type: string }
+      - { name: included, type: string }
+      - { name: excluded, type: string }
+      - { name: questions, type: string }
+      - { name: selfHost, type: string }
+      - { name: custom, type: string }
+      - { name: storageNote, type: text }
+      - { name: creditNote, type: string }
+      - { name: period, type: string }
+      - { name: plansLabel, type: string }
+      - { name: faqLabel, type: string }
+      - name: plans
+        type: object
+        fields:
+          - name: free
+            type: object
+            fields:
+              - { name: cta, type: string }
+              - { name: items, type: string, list: true }
+              - { name: unit, type: string }
+          - name: pro
+            type: object
+            fields:
+              - { name: cta, type: string }
+              - { name: items, type: string, list: true }
+              - { name: unit, type: string }
+          - name: business
+            type: object
+            fields:
+              - { name: cta, type: string }
+              - { name: items, type: string, list: true }
+      - { name: faqs, component: faq, list: true }
 
-      # Main Markdown/MDX Guide
-      - name: body
-        label: Guide Content (Markdown / MDX)
-        type: rich-text
+  - name: help
+    label: Help
+    type: file
+    path: src/content/site/help.json
+    i18n: *translatedFile
+    fields:
+      - { name: discord, component: supportOption }
+      - { name: bug, component: supportOption }
+      - { name: support, component: supportOption }
+      - { name: docs, component: supportOption }
+      - { name: heading, type: string }
+      - { name: title, type: string }
+      - { name: description, type: string }
+
+  - name: demo
+    label: Homepage demo
+    type: file
+    path: src/content/acme-demo.json
+    i18n: { scheme: fields }
+    fields:
+      - { name: name, type: string }
+      - { name: repo, type: string }
+      - { name: branch, type: string }
+      - name: labels
+        type: object
+        localized: true
+        fields:
+          - { name: articles, type: string }
+          - { name: about, type: string }
+          - { name: authors, type: string }
+          - { name: title, type: string }
+          - { name: author, type: string }
+          - { name: description, type: string }
+          - { name: cover, type: string }
+          - { name: body, type: string }
+          - { name: editing, type: string }
+          - { name: accessibleLabel, type: string }
+      - name: articles
+        type: object
+        list: { min: 1 }
+        fields:
+          - { name: slug, type: string }
+          - { name: title, type: string, localized: true, required: true }
+          - { name: description, type: text, localized: true, required: true }
+          - { name: editedDescription, label: Description typed in the animation, type: text, localized: true }
+          - { name: body, type: rich-text, localized: true }
+          - { name: image, label: Image filename, type: string }
+          - { name: author, type: string }
+          - { name: date, type: date }
+
+# Documentation and navigation are generated from product-owned release artifacts.
