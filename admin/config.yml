@@ -1,0 +1,59 @@
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/lordrush-guides
+  branch: main
+
+# Moderator approval board (Draft -> In Review -> Publish)
+publish_mode: editorial_workflow
+
+media_folder: "static/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "event_guides"
+    label: "Lordrush Event Guides"
+    folder: "content/events"
+    create: true
+    extension: "mdx"
+    format: "frontmatter"
+    slug: "{{event_id}}"
+    fields:
+      - { label: "Guide Title", name: "title", widget: "string" }
+      - { label: "Bot Event ID (e.g. bear_hunt)", name: "event_id", widget: "string" }
+
+      - label: "Alliance Bot Settings"
+        name: "bot_config"
+        widget: "object"
+        fields:
+          - { label: "Joiner Troop Cap", name: "joiner_cap", widget: "number", default: 50000 }
+          - { label: "Duration (Minutes)", name: "duration_minutes", widget: "number", default: 30 }
+          - { label: "Frequency (Hours)", name: "frequency_hours", widget: "number", default: 48 }
+
+      - label: "Troop Formations (%)"
+        name: "formations"
+        widget: "object"
+        fields:
+          - label: "Standard Split"
+            name: "standard"
+            widget: "object"
+            fields:
+              - { label: "Infantry %", name: "inf", widget: "number", default: 10 }
+              - { label: "Lancer %", name: "lan", widget: "number", default: 10 }
+              - { label: "Archer %", name: "arch", widget: "number", default: 80 }
+          - label: "Gen 1 Split"
+            name: "gen1"
+            widget: "object"
+            fields:
+              - { label: "Infantry %", name: "inf", widget: "number", default: 10 }
+              - { label: "Lancer %", name: "lan", widget: "number", default: 30 }
+              - { label: "Archer %", name: "arch", widget: "number", default: 60 }
+          - label: "Gen 2 Split"
+            name: "gen2"
+            widget: "object"
+            fields:
+              - { label: "Infantry %", name: "inf", widget: "number", default: 10 }
+              - { label: "Lancer %", name: "lan", widget: "number", default: 20 }
+              - { label: "Archer %", name: "arch", widget: "number", default: 70 }
+
+      - { label: "Allowed Slot 1 Joiner Heroes", name: "joiner_heroes_slot1", widget: "list" }
+      - { label: "Guide Body (Markdown / MDX)", name: "body", widget: "markdown" }
